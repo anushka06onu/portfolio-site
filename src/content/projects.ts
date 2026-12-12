@@ -10,11 +10,6 @@ export const retinaGuard: Project = {
   statusLabel: "Research prototype · DeepDRiD benchmark",
   summary:
     "A retinal image quality tool that detects acquisition defects, recommends a retake, and flags uncertain images for manual review.",
-  evidenceFigure: {
-    src: "/projects/retinaguard-qa/reliability-diagram.png",
-    alt: "Reliability diagram comparing retinal image quality scores before and after calibration",
-    caption: "Calibration of overall image quality scores on the DeepDRiD validation split."
-  },
   whyItMatters:
     "An unreadable fundus image can delay review. Quality triage helps decide when to retake an image or ask someone to inspect it.",
   myContribution:

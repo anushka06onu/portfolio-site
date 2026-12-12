@@ -44,6 +44,7 @@ export default function ProjectsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {featuredProjects.map((project) => {
+            const hasPreview = project.slug !== "retinaguard-qa" || Boolean(project.evidenceFigure);
             const preview = project.evidenceFigure?.src ?? `/projects/${project.slug}/${
               project.slug === "computepulse" || project.slug === "academic-analytics"
                 ? "dashboard.png?v=2"
@@ -74,7 +75,7 @@ export default function ProjectsPage() {
                     </Link>
                   </h3>
 
-                  <div className="relative w-full h-44 rounded-xl overflow-hidden border border-[var(--border-color)] bg-[var(--surface-subtle)]">
+                  {hasPreview && <div className="relative w-full h-44 rounded-xl overflow-hidden border border-[var(--border-color)] bg-[var(--surface-subtle)]">
                     <Image
                       src={preview}
                       alt={project.evidenceFigure?.alt ?? `${project.title} interface`}
@@ -83,7 +84,7 @@ export default function ProjectsPage() {
                       className={project.evidenceFigure ? "object-contain p-2" : "object-cover object-top hover:scale-105 transition-transform duration-300"}
                       sizes="(max-width: 768px) 100vw, 500px"
                     />
-                  </div>
+                  </div>}
 
                   <p className="text-sm leading-6 text-[var(--text-muted)]">
                     {project.summary}

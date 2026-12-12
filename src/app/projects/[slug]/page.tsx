@@ -40,15 +40,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `${project.title} — Technical Case Study | Fateha Hossain`,
       description: project.summary,
-      images: [
-        {
-          url: project.evidenceFigure?.src ?? `/projects/${project.slug}/${
-            project.slug === "computepulse" || project.slug === "academic-analytics"
-              ? "dashboard.png"
-              : "overview.png"
-          }`
-        }
-      ]
+      ...(project.slug === "retinaguard-qa" && !project.evidenceFigure
+        ? {}
+        : {
+            images: [
+              {
+                url: project.evidenceFigure?.src ?? `/projects/${project.slug}/${
+                  project.slug === "computepulse" || project.slug === "academic-analytics"
+                    ? "dashboard.png"
+                    : "overview.png"
+                }`
+              }
+            ]
+          })
     }
   };
 }
@@ -158,7 +162,7 @@ export default async function CaseStudyPage({ params }: Props) {
         </div>
       </header>
 
-      <section id="project-visual" className="space-y-2 scroll-mt-24">
+      {(project.slug !== "retinaguard-qa" || project.evidenceFigure) && <section id="project-visual" className="space-y-2 scroll-mt-24">
         <div className="flex items-center gap-2">
           <Monitor className="w-4 h-4 text-[var(--primary-accent)]" />
           <h2 className="mono-tag text-xs text-[var(--text-main)] font-semibold uppercase">
@@ -184,7 +188,7 @@ export default async function CaseStudyPage({ params }: Props) {
             The Network Overview shows topology and link telemetry. Predictive Intelligence surfaces a congestion-risk estimate and its feature attributions. Routing Decisions records the selected policy and any fallback. The screenshot and architecture below show the workflow without requiring a live Mininet backend.
           </p>
         )}
-      </section>
+      </section>}
 
       {/* Structured Sections */}
       <div className="space-y-8 text-[var(--text-main)]">
@@ -236,7 +240,7 @@ export default async function CaseStudyPage({ params }: Props) {
             {study.architecture.overview}
           </p>
 
-          {!project.evidenceFigure && (
+          {!project.evidenceFigure && project.slug !== "retinaguard-qa" && (
             <figure className="my-4 space-y-2">
               <div className="relative w-full h-64 sm:h-80 rounded-xl overflow-hidden border border-[var(--border-color)] bg-[var(--surface-subtle)] shadow-inner">
                 <Image
